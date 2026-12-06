@@ -1,6 +1,11 @@
--r requirements.txt
+-r requirements-analysis.txt
+# The executed environment used torch 2.10.0+cpu.
+# Install the matching CPU wheel from PyTorch's CPU package index as needed.
 torch==2.10.0
 psutil==7.2.2
 tqdm==4.67.3
 cloudpickle==3.1.2
 networkx==3.6.1
+# The unmodified bundled bootstrap supplies its narrow Gym/coloredlogs
+# compatibility shims when those optional packages are absent.
+# Do not combine this lock with the legacy upstream pins.

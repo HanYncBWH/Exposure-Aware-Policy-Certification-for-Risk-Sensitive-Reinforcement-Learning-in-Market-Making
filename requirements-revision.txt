@@ -1,0 +1,7 @@
+# Versions used for this revision and independent numerical checks.
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+matplotlib==3.10.8
+pytest==9.2.0
+PyMuPDF==1.26.6
