@@ -1,0 +1,40 @@
+{
+  "tasks": [
+    [
+      "heterogeneous",
+      2600
+    ],
+    [
+      "heterogeneous",
+      2602
+    ],
+    [
+      "high_intensity_thin_liquidity",
+      2600
+    ],
+    [
+      "high_intensity_thin_liquidity",
+      2602
+    ],
+    [
+      "sparse_baseline",
+      2600
+    ],
+    [
+      "sparse_baseline",
+      2602
+    ]
+  ],
+  "stage": 5,
+  "terminal_stage": 8,
+  "training_tapes": 256,
+  "validation_tapes": 512,
+  "action_candidates": "reference plus admissible {0,1,5}",
+  "risk": 1.0,
+  "payoff": "clip(0.01 incremental net reward, -1,1)",
+  "design_bound": "B=1, pair value in [-1,1], all action contrasts in [-2,2]",
+  "future_stream": "fresh 31-bit seeds from separate selection/validation streams",
+  "no_support_enumeration": true,
+  "context_population": "six predeclared checkpoints; local fixed-heuristic-suffix, full-state information",
+  "failure_rule": "abort a failing context; never redraw a rejected future tape"
+}

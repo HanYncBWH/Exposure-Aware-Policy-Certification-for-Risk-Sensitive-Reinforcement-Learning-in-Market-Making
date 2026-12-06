@@ -11,7 +11,7 @@ Research code for subgame-perfect equilibrium reinforcement learning (SPERL), th
 | `implementation/` | Risk objectives, corrected moment targets, paired comparisons, confidence certificates and economic attribution |
 | `source_data/VMCE/` | Original VMCE engine, vendored ABIDES runtime, continuation machinery, tests, configuration, licenses and selected experimental records |
 | `source_data/market_packages/SPERL-mbt/` | MBT-Gym market-making implementation and existing training/evaluation records |
-| `analysis/` | Exposure, rare-loss and native finite-tree policy-certification experiment drivers |
+| `analysis/` | Exposure, rare-loss, native finite-tree and on-demand heuristic-continuation experiment drivers |
 | `results/` | Selected original protocols and numerical evidence |
 
 ## Installation
@@ -37,6 +37,9 @@ python analysis/revision_native_tree.py --workers 4
 python analysis/revision_backward_learning.py --workers 4
 python analysis/comparison_revision.py --workers 4
 python analysis/comparison_revision.py --ablation --workers 4
+python analysis/native_bridge.py --repo source_data/VMCE --workers 4
+python analysis/native_holdout.py --repo source_data/VMCE --workers 4
+python analysis/streaming_native.py
 ```
 
 The finite-tree generator constructs the explicit model banks from the native simulator. Backward learning and comparison drivers consume those banks. The experiment scripts write new outputs to their original results directories; use a separate checkout to preserve archived observations.
