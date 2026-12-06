@@ -1,0 +1,36 @@
+{
+  "root_seed": 2026110341,
+  "loss_probabilities": [
+    0.0025,
+    0.01,
+    0.04
+  ],
+  "budgets": [
+    64,
+    128,
+    512,
+    2048
+  ],
+  "replications": 600,
+  "signs": [
+    -1,
+    1
+  ],
+  "risk": 1.0,
+  "common_exposure": 0.2,
+  "loss_size": 2.0,
+  "mean_increment": "2p+2p(1-p)+sign*p(1-2p)",
+  "exact_advantage": "sign*p(1-2p)",
+  "methods": [
+    "full_greedy",
+    "pair_greedy",
+    "risk_delta_gate",
+    "mean_se_gate",
+    "paired_fixed",
+    "separate_certificate",
+    "paired_certificate"
+  ],
+  "family_alpha": 0.05,
+  "tolerance": 0.005,
+  "support": "complete four-point paired law"
+}

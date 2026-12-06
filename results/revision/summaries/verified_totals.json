@@ -1,0 +1,32 @@
+{
+  "native_trees": 36,
+  "native_edges": 45024,
+  "native_nodes": 1292,
+  "dual_replay_checks": 2521,
+  "dual_payload_disagreements": [],
+  "maximum_raw_ledger_error": 7.105427357601002e-13,
+  "complete_backward_fits": 4320,
+  "common_initial_policy_hash_verified": true,
+  "paired_gate_local_revisions": 13823,
+  "paired_gate_harmful_revisions": 0,
+  "paired_gate_fit_count": 720,
+  "certificate_failures": 0,
+  "certificate_failure_scope": "bounded methods only",
+  "normal_lower_misses": 32,
+  "normal_residual_misses": 1,
+  "native_generation_worker_seconds": 2739.0877783919996,
+  "recovered_empty_market_initializations": [
+    [
+      "sparse_baseline",
+      2410,
+      60
+    ],
+    [
+      "sparse_baseline",
+      2420,
+      60
+    ]
+  ],
+  "direct_dynamic_max_error": 5.684341886080802e-14,
+  "scope": "Exact finite-fork-law evaluation; these native edge counts and bank-oracle draws are different costs."
+}
