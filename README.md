@@ -1,6 +1,4 @@
-# Exposure-Aware Policy Certification for Risk-Sensitive Reinforcement Learning in Market Making
-
-Han Yanc · Chi Seng Pun
+# Risk-sensitive market-making research artifact
 
 Research code for subgame-perfect equilibrium reinforcement learning (SPERL), the Verified Market Continuation Engine (VMCE), and exposure-aware certification of risk-sensitive policy revisions and stopping decisions.
 
@@ -52,6 +50,6 @@ This repository includes selected experiment protocols, summary results, continu
 
 The manuscript and LaTeX sources are not distributed in this repository. Original numerical evidence is retained without recalculation or relabeling; legacy identifiers in data may describe the original implementation.
 
-## Citation
+## Review artifact
 
-Han Yanc and Chi Seng Pun, *Exposure-Aware Policy Certification for Risk-Sensitive Reinforcement Learning in Market Making*.
+An anonymized research artifact for double-anonymous peer review.
