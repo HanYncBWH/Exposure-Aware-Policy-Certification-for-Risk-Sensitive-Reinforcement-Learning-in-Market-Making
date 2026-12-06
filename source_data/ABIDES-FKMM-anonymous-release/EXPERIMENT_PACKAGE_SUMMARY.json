@@ -1,0 +1,50 @@
+{
+  "action_contract_masked_liquidation": true,
+  "all_hard_reproducibility_gates_pass": true,
+  "branch_state_count": 360,
+  "conditional_moment_full_tail_network_pairs": 5,
+  "dataset_byte_identical": true,
+  "decision_interval_count": 45600,
+  "evaluation_splits": [
+    "ID",
+    "OOD",
+    "sparse"
+  ],
+  "external_market_data_used": false,
+  "fill_event_count": 25970,
+  "fresh_environment_guided_policy": {
+    "claim_status": "confirmed_within_simulation",
+    "confirmatory_episode_count": 180,
+    "confirmatory_scenario_cluster_count": 30,
+    "confirmatory_selector_decision_count": 900,
+    "fresh_attribution_decision_interval_count": 5400,
+    "fresh_attribution_ledger_event_count": 29167,
+    "id_mean_delta": 651.6913802199936,
+    "id_bootstrap_95pct_ci": [
+      241.9427638529831,
+      1052.5750861125198
+    ],
+    "matched_shuffled_control_gate_pass": true,
+    "planner_seed_robustness_gate_pass": true,
+    "compact_policy_superiority_confirmed": false
+  },
+  "iterative_refresh_record_count": 15,
+  "iterative_refreshes_per_seed": 3,
+  "maximum_episode_attribution_closure_epsilon": 6.002665031701326e-11,
+  "maximum_h5_regret_closure_epsilon": 5.329070518200751e-15,
+  "maximum_interval_attribution_closure_epsilon": 5.820766091346741e-11,
+  "maximum_rollout_epsilon": 0.0,
+  "maximum_target_epsilon": 0.0,
+  "maximum_transition_epsilon": 0.0,
+  "online_selector_decision_count": 1200,
+  "optimal_action_set_equality_rate": 1.0,
+  "ordinary_ddqn_replica_count": 5,
+  "paired_rollout_row_count_each_mode": 9720,
+  "policy_method_count": 10,
+  "policy_run_count": 1520,
+  "portable_descriptor_count": 9,
+  "portable_restore_pass_count": 9,
+  "sample_efficiency_fit_count": 150,
+  "schema": "abides_fkmm_experiment_package_summary_v1",
+  "simulation_only_data": true
+}
