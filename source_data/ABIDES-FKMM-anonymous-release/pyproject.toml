@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abides-fkmm"
+version = "0.1.0"
+description = "ABIDES discrete-event market-making system"
+readme = "README.md"
+requires-python = ">=3.9"
+
+[tool.setuptools.packages.find]
+where = [
+  "src",
+  "vendor/abides-core",
+  "vendor/abides-markets",
+  "vendor/abides-gym",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [
+  ".",
+  "src",
+  "vendor/abides-core",
+  "vendor/abides-markets",
+  "vendor/abides-gym",
+]
+testpaths = ["tests"]
