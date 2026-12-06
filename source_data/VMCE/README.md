@@ -1,62 +1,34 @@
-# ABIDES-FKMM
+# Verified Market Continuation Engine (VMCE)
 
-ABIDES-FKMM combines the ABIDES discrete-event market simulator with a two-sided market-making environment, execution-state snapshots, and deterministic transition caching.
+VMCE combines the ABIDES discrete-event market simulator with executable two-sided market making, accounting, execution-state snapshots, deterministic transition caching, and verified paired future continuations.
 
 ## Layout
 
-- `src/abides_fkmm/`: FKMM market-making environment and runtime state helpers.
-- `vendor/abides-core/`: discrete-event kernel, messages, latency model, and agent base classes.
-- `vendor/abides-markets/`: exchange, order book, orders, market agents, oracles, and market configurations.
-- `vendor/abides-gym/`: Gym environment interfaces used by the market-making environment.
-- `requirements/`: runtime dependency pins.
-- `licenses/`: upstream ABIDES licenses.
-- `docs/`: architecture and upstream runtime documentation.
-- `integrity/`: file-level SHA-256 manifest.
+- `src/abides_fkmm/`: native market-making environment and state helpers (the original Python import namespace is retained for compatibility).
+- `model/`: continuation service, checkpoint restoration, market configuration and replay.
+- `ai_rl_continuation/`: paired branching, policies, value estimates, attribution and control.
+- `vendor/`: bundled ABIDES core, markets and Gym interfaces.
+- `requirements/`, `licenses/`, `docs/`, `tests/`, `tools/`: dependencies, upstream licenses, architecture, validation and engineering tools.
+- `experiment_benchmark/results/` and `experiment_trading_analysis/package/`: selected original experimental records.
 
-## Installation
+## Installation and tests
 
-Use Python 3.9 or newer.
+For the integrated paper experiments, use the repository-root `requirements-native.txt`. The engine also retains its original standalone runtime requirements.
 
-```powershell
+```bash
 python -m pip install -r requirements/runtime.txt
 python -m pip install -e .
+python -m pytest tests -q
 ```
 
-## Core environment
+The public environment class remains `abides_fkmm.MarketMakingEnvironment`. It exposes nine discrete actions, ABIDES exchange execution, inventory and marked-to-market reward state, maker/taker fills, fees and rebates. The continuation service restores execution checkpoints and checks replay equivalence; the native order lifecycle and economic ledger preserve the action-to-outcome link.
 
-The public environment is `abides_fkmm.MarketMakingEnvironment`. It exposes nine discrete quote actions, ABIDES exchange execution, inventory and marked-to-market reward state, maker/taker fill roles, transaction fees, maker rebates, and order-flow audit fields.
+The default market configuration is `rmsc04`. The configuration determines timestep duration, order size, inventory limit, tick size, transaction fees, maker rebates, quote participation and cancellation cadence.
 
-The default ABIDES market configuration is `rmsc04`. Configuration values are supplied through the environment constructor, including timestep duration, order size, inventory limit, tick size, transaction fee, maker rebate, quote participation, and cancellation cadence.
+## Experimental evidence
 
-## Backtest auditing and output boundaries
+The selected benchmark and trading-analysis records retain original field values and historical identifiers. They include mechanism-preservation checks, paired continuation dataset summaries, corrupted-checkpoint faults, systems timing and confirmatory versus shuffled-target controls. Full raw traces and the original standalone benchmark runners are not part of this selected publication.
 
-The model-neutral trace path records the policy decision, action projection, executable ABIDES action, append-only order lifecycle events, role-exclusive transaction costs, terminal accounting, and linked run artifacts. Model training state and method-specific objectives are accepted only from an explicit experiment provider; they are not inferred from exchange data.
+For the integrated finite-tree experiment, see `analysis/revision_native_tree.py` in the repository root. Exposure and rare-loss controls are independently executable using the root analysis scripts.
 
-Use `CallablePolicyAdapter` for analytic, fixed, heuristic, or other discrete policies, and `SperlPolicyAdapter` when the policy supplies the three SPERL actor outputs. `TraceRunner` executes the policy without issuing training updates, while `ArtifactExporter` writes the full path, action distribution, maker/taker fills, terminal outcome, runtime, and manifests to an explicit absolute output directory. Tensor FK, index, and shard output exist only when the policy supplies genuine actor input and raw output tensors; a discrete action alone never fabricates them. It does not create best-trade or worst-trade rankings.
-
-The package-level ownership map remains in [Architecture](docs/ARCHITECTURE.md).
-
-## Integrity
-
-`integrity/file_manifest.csv` records the relative path, byte length, and SHA-256 digest of each packaged file other than the manifest itself.
-
-## Systems benchmark
-
-The policy-neutral infrastructure benchmarks, raw-ABIDES adapter comparison, continuation-query performance results, ledger overhead measurements, utility demonstration, multi-seed robustness, scaling, portable-snapshot, and non-degenerate market experiments are in [`experiment_benchmark/`](experiment_benchmark/README.md). Use `python experiment_benchmark/run_all.py --force` for the original suite and `python experiment_benchmark/run_systems_analysis.py --force` for the systems analysis suite.
-
-## Research artifact
-
-The paper-facing experiment index is in
-[`EXPERIMENT_PACKAGE_INDEX.md`](EXPERIMENT_PACKAGE_INDEX.md). It links the
-frozen action contract, paired continuation datasets, iterative-learning
-records, held-out policy evaluation, economic attribution, systems timing,
-fault injection, and fresh-process validation. Generated provenance uses
-repository-relative paths or stable placeholders; contributor home
-directories, account identifiers, and commit identities are not part of the
-artifact.
-
-The fresh environment-guided online-policy package is available at
-[`experiment_trading_analysis/package/08_environment_guided_online_policy/`](experiment_trading_analysis/package/08_environment_guided_online_policy/README.md).
-It includes the locked confirmatory evaluation, full fresh attribution ledger,
-matched shuffled-target falsification, planner-seed robustness, and the
-non-significant compact-policy result.
+See [Architecture](docs/ARCHITECTURE.md) and [experiment index](EXPERIMENT_PACKAGE_INDEX.md).

@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "abides-fkmm"
+name = "vmce"
 version = "0.1.0"
-description = "ABIDES discrete-event market-making system"
+description = "Verified Market Continuation Engine for ABIDES market making"
 readme = "README.md"
 requires-python = ">=3.9"
 

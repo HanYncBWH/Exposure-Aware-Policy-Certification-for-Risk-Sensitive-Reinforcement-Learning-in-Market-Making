@@ -30,7 +30,7 @@ def set_global_seed(seed: int, *, deterministic: bool = True) -> None:
 def flatten_observation(observation) -> np.ndarray:
     values = np.asarray(observation, dtype=np.float32).reshape(-1)
     if values.size < 8:
-        raise ValueError("ABIDES-FKMM observation has fewer than eight declared features")
+        raise ValueError("VMCE observation has fewer than eight declared features")
     return values
 
 

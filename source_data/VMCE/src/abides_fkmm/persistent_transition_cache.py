@@ -1,4 +1,4 @@
-"""Small persistent transition cache for ABIDES-FKMM runtime transitions.
+"""Small persistent transition cache for VMCE runtime transitions.
 
 This module is a runtime acceleration helper only.  It stores deterministic
 transition results under a caller-provided namespace and key.  Cache misses

@@ -1,6 +1,6 @@
-# ABIDES-FKMM 回測稽核、會計口徑與輸出邊界
+# VMCE 回測稽核、會計口徑與輸出邊界
 
-本文件說明目前 ABIDES-FKMM 的模型無關回測路徑、交易事件、action 映射、會計公式、識別碼與實驗輸出邊界。它描述的是程式中的資料契約；不把任何特定強化學習方法的訓練狀態當成市場模擬器原生資料。
+本文件說明目前 VMCE 的模型無關回測路徑、交易事件、action 映射、會計公式、識別碼與實驗輸出邊界。它描述的是程式中的資料契約；不把任何特定強化學習方法的訓練狀態當成市場模擬器原生資料。
 
 ## 本次修正與優化
 
@@ -181,7 +181,7 @@ taker execution shortfall 以成交價相對前一個 mid 計算並保存為診�
 
 ### 為何不能直接沿用原始 SPERL 實驗的 raw PnL
 
-這不是 SPERL 的均值－變異或 subgame-perfect 機制本身失效，而是 terminal statistic 的市場口徑不同。ABIDES-FKMM 的結果由 event-driven order book 產生，包含 maker／taker 角色、partial fill、market residual、角色專屬 fee／rebate、逐步 inventory mark 與固定 horizon 的 terminal closeout。若直接把另一個環境的 raw reward／raw PnL 當成 ABIDES terminal PnL，至少會有下列不一致：
+這不是 SPERL 的均值－變異或 subgame-perfect 機制本身失效，而是 terminal statistic 的市場口徑不同。VMCE 的結果由 event-driven order book 產生，包含 maker／taker 角色、partial fill、market residual、角色專屬 fee／rebate、逐步 inventory mark 與固定 horizon 的 terminal closeout。若直接把另一個環境的 raw reward／raw PnL 當成 ABIDES terminal PnL，至少會有下列不一致：
 
 - exchange cashflow、MTM 與 transaction cost 可能被混成同一欄，無法逐 fill 重算；
 - taker fee 與 maker rebate 無法依真實成交角色互斥套用；
@@ -258,7 +258,7 @@ canonical JSON 使用排序 key 與固定分隔符後計算 SHA-256。主要連�
 
 ## 模型無關輸出與 SPERL 邊界
 
-### ABIDES-FKMM 可以原生提供
+### VMCE 可以原生提供
 
 - 每個 step 的 observation、requested／projected／executable action 與 mapping reason；
 - submit／accepted／fill／cancel／partial cancel／unfilled／terminal expiry／terminal accounting event；
@@ -288,7 +288,7 @@ canonical JSON 使用排序 key 與固定分隔符後計算 SHA-256。主要連�
 - `abides_bridge_env.py` 只載入明確選定、且同時具有 `src/abides_fkmm` 與三個 vendored ABIDES package 的正式根目錄；載入後再檢查 `abides_fkmm`、`abides_core`、`abides_markets`、`abides_gym` 全部來自同一根目錄，避免混用兩套 simulator。
 - market-making builder 的預設 taker fee／maker rebate 分別為 (1.0\times10^{-6}) 與 (1.6\times10^{-5})；`order_size_scale` 是中性的正式名稱，既有 quantity-scale 參數只作相容輸入，不再被描述成控制 partial fill。
 - SPERL critic feature table 對 action 1 保留有限的 quote-level slots，但另有明確 `liquidation_sentinel` 與 inventory interaction；它不會被解讀成同一步重新掛出的 maker quote。
-- `run_mm_trace_study.py` 的 root resolver 指向正式 ABIDES-FKMM layout，並保留既有輸出 writer、欄位與目錄契約；本次沒有把模型無關 exporter 強行取代 SPERL 原生實驗輸出。
+- `run_mm_trace_study.py` 的 root resolver 指向正式 VMCE layout，並保留既有輸出 writer、欄位與目錄契約；本次沒有把模型無關 exporter 強行取代 SPERL 原生實驗輸出。
 
 `tools/capture_output_contract.py` 只讀取參考輸出的相對檔名及 CSV／JSON／JSONL／NPZ schema，不複製實驗數值。`ArtifactExporter.validate_complete_output()` 可以據此檢查既有 SPERL 輸出是否缺檔或 header mismatch。模型無關的 `ArtifactExporter` 則供 Fixed、Heuristic、A-S、Standard AC 或其他 policy 輸出完整 path、交易事件、maker／taker 與 action 分布。
 

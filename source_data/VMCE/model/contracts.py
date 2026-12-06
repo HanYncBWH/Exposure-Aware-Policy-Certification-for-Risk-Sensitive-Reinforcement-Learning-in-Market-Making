@@ -20,7 +20,7 @@ THREE_LAYER_CAPABILITY_ROWS = [
         "continuation_service": "Normally full replay unless custom-built",
     },
     {
-        "system_level": "ABIDES-FKMM",
+        "system_level": "VMCE",
         "custom_bilateral_quotes": "Built-in executable action contract",
         "standard_mm_interface": "Versioned and checked",
         "complete_economic_accounting": "Built-in and reconstructable",

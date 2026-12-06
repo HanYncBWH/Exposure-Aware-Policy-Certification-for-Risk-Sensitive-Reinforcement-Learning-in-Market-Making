@@ -1,4 +1,4 @@
-"""Exact decision-interval economic attribution for ABIDES-FKMM traces.
+"""Exact decision-interval economic attribution for VMCE traces.
 
 The contract deliberately uses the decision-start and decision-end midpoints.
 It therefore measures a one-decision realized spread/markout, not a universal

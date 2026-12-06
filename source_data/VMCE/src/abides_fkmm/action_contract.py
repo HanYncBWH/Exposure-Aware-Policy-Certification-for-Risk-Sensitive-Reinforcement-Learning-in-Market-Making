@@ -1,4 +1,4 @@
-"""Frozen discrete-action semantics for ABIDES-FKMM market making.
+"""Frozen discrete-action semantics for VMCE market making.
 
 The learned-policy contract keeps nine network outputs, but action 1
 (``LIQUIDATE``) is state dependent: it is valid only when inventory is

@@ -1,4 +1,4 @@
-"""On-policy distillation of the RNG-isolated ABIDES-FKMM rollout teacher."""
+"""On-policy distillation of the RNG-isolated VMCE rollout teacher."""
 
 from __future__ import annotations
 

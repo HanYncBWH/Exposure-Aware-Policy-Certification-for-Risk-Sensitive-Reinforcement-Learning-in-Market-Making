@@ -1,4 +1,4 @@
-"""Continuation-assisted AI/RL utilities for ABIDES-FKMM.
+"""Continuation-assisted AI/RL utilities for VMCE.
 
 The package is intentionally separate from the simulator and its systems
 benchmark.  It consumes the same executable action, accounting, and

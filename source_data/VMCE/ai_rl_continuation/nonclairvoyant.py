@@ -1,4 +1,4 @@
-"""RNG-isolated online planning for causal ABIDES-FKMM policy evidence.
+"""RNG-isolated online planning for causal VMCE policy evidence.
 
 The legacy online selector deep-copies the live simulator, including its future
 random streams.  That is a useful sample-path oracle, but it can inspect the

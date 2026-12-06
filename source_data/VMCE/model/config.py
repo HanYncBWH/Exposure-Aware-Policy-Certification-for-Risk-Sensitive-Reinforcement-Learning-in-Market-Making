@@ -1,4 +1,4 @@
-"""Shared benchmark configuration and ABIDES-FKMM environment factory."""
+"""Shared benchmark configuration and VMCE environment factory."""
 
 from __future__ import annotations
 

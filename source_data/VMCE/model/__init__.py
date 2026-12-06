@@ -1,4 +1,4 @@
-"""Reference models and benchmark adapters for ABIDES-FKMM systems evaluation."""
+"""Reference models and benchmark adapters for VMCE systems evaluation."""
 
 from .config import BenchmarkConfig, make_environment
 from .continuation_service import ContinuationQueryService, TransitionResult

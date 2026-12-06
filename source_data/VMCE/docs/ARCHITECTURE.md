@@ -29,4 +29,4 @@ Execution records distinguish maker and taker liquidity roles. The environment t
 
 Taker fees apply only to aggressive fill notional and maker rebates apply only to passive fill notional. An explicit terminal accounting step values residual inventory at the touch exactly once; it is an accounting closeout rather than another order-book match.
 
-For the complete formulas, action provenance contract, event lifecycle, seed and ID rules, generic/SPERL output boundary, test scope, and paper-reporting constraints, see [ABIDES-FKMM 回測稽核、會計口徑與輸出邊界](BACKTEST_AUDIT_AND_OUTPUTS_ZH_TW.md).
+For the complete formulas, action provenance contract, event lifecycle, seed and ID rules, generic/SPERL output boundary, test scope, and paper-reporting constraints, see [VMCE 回測稽核、會計口徑與輸出邊界](BACKTEST_AUDIT_AND_OUTPUTS_ZH_TW.md).

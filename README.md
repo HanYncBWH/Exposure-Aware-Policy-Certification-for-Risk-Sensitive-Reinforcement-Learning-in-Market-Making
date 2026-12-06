@@ -2,33 +2,52 @@
 
 Han Yanc · Chi Seng Pun
 
-Research software for subgame-perfect equilibrium reinforcement learning (SPERL), exposure-aware certification of policy revisions and stopping decisions, and executable market-making evaluation.
+Research code for subgame-perfect equilibrium reinforcement learning (SPERL), the Verified Market Continuation Engine (VMCE), and exposure-aware certification of risk-sensitive policy revisions and stopping decisions.
 
-## Core implementation
+## Repository layout
 
-| Module | Function |
+| Directory | Contents |
 | --- | --- |
-| `implementation/corrected_moments.py` | Remaining-payoff moment targets and complete risk values |
-| `implementation/remaining_moment_targets.py` | Successor labels and post-regression mean–variance scoring |
-| `implementation/risk_revision.py` | Paired risk contrasts, estimators and revision rules |
-| `implementation/comparison_certificates.py` | Simultaneous comparison intervals and residual certificates |
-| `implementation/certificate_budget.py` | Cost-aware interpretation of revision and stopping bounds |
-| `implementation/verified_risk.py` | Economic-component attribution and risk-value checks |
+| `implementation/` | Risk objectives, corrected moment targets, paired comparisons, confidence certificates and economic attribution |
+| `source_data/VMCE/` | Original VMCE engine, vendored ABIDES runtime, continuation machinery, tests, configuration, licenses and selected experimental records |
+| `source_data/market_packages/SPERL-mbt/` | MBT-Gym market-making implementation and existing training/evaluation records |
+| `analysis/` | Exposure, rare-loss and native finite-tree policy-certification experiment drivers |
+| `results/` | Selected original protocols and numerical evidence |
 
 ## Installation
 
-Use Python 3.13.5 for the statistical implementation.
+The analysis environment in the supplied research artifact uses Python 3.13.5.
 
 ```bash
 python -m venv .venv
-python -m pip install -r requirements.txt
+source .venv/bin/activate
+python -m pip install -r requirements-native.txt
 ```
 
-## Experimental artifact
+VMCE uses its bundled ABIDES runtime. Keep the legacy Python import namespace `abides_fkmm` for compatibility with the original experimental code and recorded artifacts. The public engine name is VMCE.
 
-The core certification implementation is in `implementation/`. The MBT-Gym source, experiment configurations, and training, validation and test CSV records are in `source_data/market_packages/SPERL-mbt/`. These files retain the original experiment-package layout and bytes.
+## Independent risk and native experiments
 
-The complete experimental artifact also includes the event-driven simulation packages, trained policies, controlled comparison records and publication-figure scripts. The present repository contains the core implementation and MBT-Gym code and CSV records; the full artifact has not yet been imported.
+Run from the repository root:
+
+```bash
+python analysis/revision_mechanism.py
+python analysis/revision_rare_events.py
+python analysis/revision_native_tree.py --workers 4
+python analysis/revision_backward_learning.py --workers 4
+python analysis/comparison_revision.py --workers 4
+python analysis/comparison_revision.py --ablation --workers 4
+```
+
+The finite-tree generator constructs the explicit model banks from the native simulator. Backward learning and comparison drivers consume those banks. The experiment scripts write new outputs to their original results directories; use a separate checkout to preserve archived observations.
+
+VMCE tests are under `source_data/VMCE/tests/`. See the engine README for its installation and test instructions.
+
+## Data and code availability
+
+This repository includes selected experiment protocols, summary results, continuation-replay and fault-injection evidence, and confirmatory and shuffled-target comparison records. The original research package contains additional full rollout logs, raw simulation data, saved actors, figure drivers and independent audits that are not all published here. In particular, the archived saved-actor stage-118 and stage-112 numerical summaries alone are not a complete runnable reproduction of those studies.
+
+The manuscript and LaTeX sources are not distributed in this repository. Original numerical evidence is retained without recalculation or relabeling; legacy identifiers in data may describe the original implementation.
 
 ## Citation
 

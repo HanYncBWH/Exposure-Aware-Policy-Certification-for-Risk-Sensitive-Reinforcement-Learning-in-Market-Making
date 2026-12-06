@@ -1,4 +1,4 @@
-"""Portable pure-data replay snapshots for ABIDES-FKMM benchmarks.
+"""Portable pure-data replay snapshots for VMCE benchmarks.
 
 The snapshot deliberately stores no live Python objects.  It captures the
 frozen environment configuration, scenario seed, executable action prefix,
