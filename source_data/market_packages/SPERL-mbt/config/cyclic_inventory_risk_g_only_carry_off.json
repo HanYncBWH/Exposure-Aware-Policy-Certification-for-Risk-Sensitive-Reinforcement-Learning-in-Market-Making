@@ -1,0 +1,92 @@
+{
+  "schema": "sperl_mbt_abides_aligned_v2",
+  "horizons": [30, 60, 120],
+  "gamma_values": [0.0, 1.0, 2.0],
+  "methods": [
+    "fixed",
+    "heuristic",
+    "avellaneda_stoikov",
+    "matched_ac",
+    "sperl_f_only",
+    "full_sperl"
+  ],
+  "learned_methods": ["matched_ac", "sperl_f_only", "full_sperl"],
+  "policy_seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "train_scenario_seeds": [
+    101, 102, 103, 104, 105, 106, 107, 108, 109, 110,
+    111, 112, 113, 114, 115, 116, 117, 118, 119, 120
+  ],
+  "validation_scenario_seeds": [701, 702, 703, 704, 705, 706, 707, 708, 709, 710],
+  "test_scenario_seeds": [1208, 1228, 1247, 1262, 1274, 1296, 1306, 1311, 1358, 1393],
+  "iterations": 20,
+  "execution": {
+    "initial_price": 100.0,
+    "order_size": 2.0,
+    "inventory_threshold": 5.0,
+    "hard_inventory_limit": 34.0,
+    "terminal_forced_flatten": true,
+    "fill_exponent": 50.0,
+    "base_market_half_spread": 0.01,
+    "transaction_fee_rate": 0.000001,
+    "maker_rebate_rate": 0.000016,
+    "reward_scale": 0.01,
+    "monetary_unit_scale": 100.0,
+    "inventory_scale": 5.0,
+    "inventory_carry_penalty": 0.0
+  },
+  "training": {
+    "actor_learning_rate": 0.1,
+    "ridge_lambda": 0.01,
+    "exploration_depth_std": 0.004,
+    "replay_max_transitions": 50000,
+    "max_stage_actor_gradient_norm": 0.08,
+    "initial_policy_noise_scale": 0.00025,
+    "initial_inventory_skew_scale": 0.32,
+    "actor_horizon_reference": 30.0,
+    "actor_horizon_exponent": 0.75,
+    "actor_gradient_momentum": 0.0,
+    "time_dependent_critic": true,
+    "inventory_odd_feature_projection": false
+  },
+  "selector": {
+    "executable_residual_limit": 0.1,
+    "objective_tolerance": 0.01,
+    "risk_tiebreak": true,
+    "risk_weights": [1.0, 1.0, 1.0]
+  },
+  "horizon_training_overrides": {
+    "60": {"ridge_lambda": 0.01, "actor_learning_rate": 0.04},
+    "120": {"ridge_lambda": 0.01, "actor_learning_rate": 0.05}
+  },
+  "horizon_selector_overrides": {
+    "60": {"objective_tolerance": 0.2, "risk_weights": [0.0, 0.0, 0.1]},
+    "120": {"objective_tolerance": 0.04, "risk_weights": [0.1, 0.0, 0.1]}
+  },
+  "horizon_regime_overrides": {
+    "120": {"adverse_selection_strength": 0.10}
+  },
+  "regimes": {
+    "cyclic_inventory_risk": {
+      "base_arrival_probability": 0.3,
+      "arrival_wave_amplitude": 0.02,
+      "arrival_imbalance_amplitude": 0.25,
+      "imbalance_switch_fraction": 0.5,
+      "base_fill_intensity": 0.82,
+      "drought_fill_multiplier": 0.9,
+      "drought_start_fraction": 0.48,
+      "drought_end_fraction": 0.72,
+      "base_volatility": 0.008,
+      "burst_volatility": 0.03,
+      "burst_center_fraction": 0.6,
+      "burst_width_fraction": 0.16,
+      "jump_probability_at_peak": 0.0,
+      "jump_scale": 0.02,
+      "adverse_selection_strength": 0.09,
+      "terminal_spread_multiplier": 4.0,
+      "flow_cycle_steps": 30.0,
+      "risk_cycle_steps": 30.0,
+      "latent_drift_amplitude": 0.0,
+      "latent_drift_horizon_exponent": 0.0
+    }
+  }
+}

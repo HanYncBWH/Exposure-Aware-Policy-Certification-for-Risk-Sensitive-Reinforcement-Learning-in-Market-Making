@@ -26,7 +26,9 @@ python -m pip install -r requirements.txt
 
 ## Experimental artifact
 
-The current commit contains the core implementation and dependency specifications. The complete simulation environments, trained policies, experimental records and figure-generation scripts are supplied in the full research artifact.
+The core certification implementation is in `implementation/`. The MBT-Gym source, experiment configurations, and training, validation and test CSV records are in `source_data/market_packages/SPERL-mbt/`. These files retain the original experiment-package layout and bytes.
+
+The complete experimental artifact also includes the event-driven simulation packages, trained policies, controlled comparison records and publication-figure scripts. The present repository contains the core implementation and MBT-Gym code and CSV records; the full artifact has not yet been imported.
 
 ## Citation
 

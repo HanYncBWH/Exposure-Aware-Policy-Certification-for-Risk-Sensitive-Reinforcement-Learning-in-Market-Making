@@ -1,0 +1,12 @@
+[project]
+name = "sperl-mbt"
+version = "0.1.0"
+description = "Forward mean-variance market-making experiments on mbt_gym"
+requires-python = ">=3.9"
+dependencies = [
+  "gym==0.26.2",
+  "numpy==1.22.3",
+  "pandas==1.3.5",
+  "scipy==1.9.3",
+  "torch>=1.13.1,<3",
+]

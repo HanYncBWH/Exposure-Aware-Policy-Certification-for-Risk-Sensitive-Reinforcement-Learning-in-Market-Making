@@ -1,0 +1,7 @@
+regime,horizon,contrast,objective_difference,pnl_difference,effective_action_agreement
+cyclic_inventory_risk,30,full_sperl_minus_sperl_f_only,0.0,0.0,1.0
+cyclic_inventory_risk,30,full_sperl_minus_matched_ac,0.0,0.0,1.0
+cyclic_inventory_risk,60,full_sperl_minus_sperl_f_only,0.0,0.0,1.0
+cyclic_inventory_risk,60,full_sperl_minus_matched_ac,0.0,0.0,1.0
+cyclic_inventory_risk,120,full_sperl_minus_sperl_f_only,0.0,0.0,1.0
+cyclic_inventory_risk,120,full_sperl_minus_matched_ac,0.0,0.0,1.0
