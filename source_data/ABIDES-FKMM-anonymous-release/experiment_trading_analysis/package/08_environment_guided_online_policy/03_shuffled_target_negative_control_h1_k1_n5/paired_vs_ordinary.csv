@@ -1,0 +1,4 @@
+method,comparator_method,market_profile,scenario_cluster_count,paired_observation_count,mean_paired_objective_difference,median_paired_objective_difference,paired_difference_ci95_low,paired_difference_ci95_high,noninferiority_margin,noninferiority_pass,superiority_pass,bootstrap_resamples,resampling_unit
+Online-Selector-H1-ShuffledTargetControl-K1,Ordinary-DDQN,heterogeneous,5,5,-3648.542990680032,-989.5519370000497,-7470.2378350000245,-27.025659400034375,0.0,False,False,5000,scenario_cluster_then_training_seed
+Online-Selector-H1-ShuffledTargetControl-K1,Ordinary-DDQN,high_intensity_thin_liquidity,5,5,540.2961742000341,735.8690935999975,-1034.3160397599597,1928.6979319600443,0.0,False,False,5000,scenario_cluster_then_training_seed
+Online-Selector-H1-ShuffledTargetControl-K1,Ordinary-DDQN,sparse_baseline,5,5,559.0869256399825,1209.43977519996,-353.87296716003647,1449.4622265599842,0.0,False,False,5000,scenario_cluster_then_training_seed

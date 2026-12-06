@@ -1,0 +1,4 @@
+evaluation_split,scenario_cluster_count,mean_delta_vs_ordinary_seed_mean,minimum_delta,maximum_delta,positive_scenario_count,negative_scenario_count
+ID,10,651.6913802199936,-574.6647590000075,1706.554306800027,8,2
+OOD,10,2602.678096370012,-68.67116360000546,6381.2056253999945,9,1
+sparse,10,1209.2382282800143,-1062.5432975999793,2845.7050996000253,8,2

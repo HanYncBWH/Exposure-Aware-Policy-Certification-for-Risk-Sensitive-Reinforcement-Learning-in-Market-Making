@@ -1,0 +1,420 @@
+{
+  "bootstrap_resamples": 10000,
+  "claim": "ABIDES-FKMM independent-future-fork online planning improves the canonical objective relative to frozen Ordinary-DDQN without access to the execution future RNG stream",
+  "fresh_seed_rule": {
+    "excluded_historical_policy_seed_count": 40,
+    "selected_seed_count": 30,
+    "start": 500,
+    "step": 2,
+    "stop": 800
+  },
+  "frozen_artifact_sha256": {
+    "iterative_model": "2ed655d352ae6e42fef183a73dd0338a0dec9a4cd1e55149316affcc9b58e5f2",
+    "ordinary_model_seed_0": "4b53cf543f3fa2c53a522ea9cd8c7d0df57b2582f6d0dd9159fc46580f6d8163",
+    "ordinary_model_seed_1": "114705d8c9e66695e91cb413f80ed5e553a3754ad3beafd3cd0e4c07381300fc",
+    "ordinary_model_seed_2": "e3b4a5b8b36be10fa4f2509095c065c1e36deb349c3d733cb68a18d704d94340",
+    "ordinary_model_seed_3": "3cae11d4a984821ce53cb230ffc1922e73e6338b2fbc5f4ca8ffe967a10a484a",
+    "ordinary_model_seed_4": "026fe6ce9881e251b9f398a7197250a3ebfef7212b15beeeebf79ef68b9bcadf"
+  },
+  "frozen_source_sha256": {
+    "action_contract.py": "b20ede7c5a1547590f7eaad951999151d5d87ce043159bd83399fbc7d9c3042b",
+    "branching.py": "757a4d679b3ef7580b384761ae9b09e16a2174dc909dfafb3926e7d20db8281a",
+    "conditional_sperl.py": "d6f99cc35e5ef2e8af7768fc717396eccca1780b0b1fff2a0c2ea0ffc61e47cc",
+    "ddqn.py": "7ca5e1abda22f66340973b011784510b2b6d83ccbd903a177686fc15315ef865",
+    "evaluation.py": "743f7332d6798ab734ecd155a84f7fc801e29d5a0bf1071bab07ff74afdcc309",
+    "nonclairvoyant.py": "c96560f816971a18355024a95186076a5beaba4d331a0c73bed367b529c2f732",
+    "runner.py": "013099c91d75b0e3eaf0e753d1f0729e7569d6976edd8f003358b23a9df69696"
+  },
+  "locked_at_utc": "2026-08-07T19:27:22.589816+00:00",
+  "locked_before_execution": true,
+  "minimum_clusters_per_split": 10,
+  "planner_seed": 20260808,
+  "planning_mode": "independent_forks",
+  "planning_replications": 4,
+  "primary_splits": [
+    "ID"
+  ],
+  "primary_success_rule": "scenario-cluster paired bootstrap 95% CI lower bound for selector minus Ordinary-DDQN canonical objective is greater than zero",
+  "rollout_horizon": 1,
+  "scenario_partitions": {
+    "sparse_robustness": [
+      544,
+      546,
+      548,
+      550,
+      552,
+      554,
+      556,
+      560,
+      562,
+      564
+    ],
+    "test_id": [
+      500,
+      502,
+      504,
+      506,
+      508,
+      510,
+      514,
+      518,
+      520,
+      522
+    ],
+    "test_ood": [
+      524,
+      526,
+      528,
+      530,
+      532,
+      534,
+      536,
+      538,
+      540,
+      542
+    ]
+  },
+  "scenario_preflight": [
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 500
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 502
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 504
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 506
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 508
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 510
+    },
+    {
+      "all_profiles_reset_pass": false,
+      "errors": {
+        "sparse_baseline": "IndexError: deque index out of range"
+      },
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": false
+      },
+      "scenario_seed": 512
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 514
+    },
+    {
+      "all_profiles_reset_pass": false,
+      "errors": {
+        "sparse_baseline": "IndexError: deque index out of range"
+      },
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": false
+      },
+      "scenario_seed": 516
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 518
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 520
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 522
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 524
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 526
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 528
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 530
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 532
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 534
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 536
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 538
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 540
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 542
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 544
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 546
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 548
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 550
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 552
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 554
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 556
+    },
+    {
+      "all_profiles_reset_pass": false,
+      "errors": {
+        "sparse_baseline": "IndexError: deque index out of range"
+      },
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": false
+      },
+      "scenario_seed": 558
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 560
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 562
+    },
+    {
+      "all_profiles_reset_pass": true,
+      "errors": {},
+      "profile_pass": {
+        "heterogeneous": true,
+        "high_intensity_thin_liquidity": true,
+        "sparse_baseline": true
+      },
+      "scenario_seed": 564
+    }
+  ],
+  "schema": "abides_fkmm_nonclairvoyant_locked_contract_v1",
+  "secondary_splits": [
+    "OOD",
+    "sparse"
+  ]
+}

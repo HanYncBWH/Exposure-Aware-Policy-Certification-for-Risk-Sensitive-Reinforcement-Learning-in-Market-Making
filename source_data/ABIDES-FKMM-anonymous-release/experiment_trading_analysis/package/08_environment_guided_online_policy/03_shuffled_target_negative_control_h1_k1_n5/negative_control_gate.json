@@ -1,0 +1,183 @@
+{
+  "confirmatory_claim_allowed": false,
+  "contrast_rows": [
+    {
+      "bootstrap_resamples": 5000,
+      "comparator_method": "Ordinary-DDQN",
+      "market_profile": "heterogeneous",
+      "mean_paired_objective_difference": -3648.542990680032,
+      "median_paired_objective_difference": -989.5519370000497,
+      "method": "Online-Selector-H1-ShuffledTargetControl-K1",
+      "noninferiority_margin": 0.0,
+      "noninferiority_pass": false,
+      "paired_difference_ci95_high": -27.025659400034375,
+      "paired_difference_ci95_low": -7470.2378350000245,
+      "paired_observation_count": 5,
+      "resampling_unit": "scenario_cluster_then_training_seed",
+      "scenario_cluster_count": 5,
+      "superiority_pass": false
+    },
+    {
+      "bootstrap_resamples": 5000,
+      "comparator_method": "Ordinary-DDQN",
+      "market_profile": "high_intensity_thin_liquidity",
+      "mean_paired_objective_difference": 540.2961742000341,
+      "median_paired_objective_difference": 735.8690935999975,
+      "method": "Online-Selector-H1-ShuffledTargetControl-K1",
+      "noninferiority_margin": 0.0,
+      "noninferiority_pass": false,
+      "paired_difference_ci95_high": 1928.6979319600443,
+      "paired_difference_ci95_low": -1034.3160397599597,
+      "paired_observation_count": 5,
+      "resampling_unit": "scenario_cluster_then_training_seed",
+      "scenario_cluster_count": 5,
+      "superiority_pass": false
+    },
+    {
+      "bootstrap_resamples": 5000,
+      "comparator_method": "Ordinary-DDQN",
+      "market_profile": "sparse_baseline",
+      "mean_paired_objective_difference": 559.0869256399825,
+      "median_paired_objective_difference": 1209.43977519996,
+      "method": "Online-Selector-H1-ShuffledTargetControl-K1",
+      "noninferiority_margin": 0.0,
+      "noninferiority_pass": false,
+      "paired_difference_ci95_high": 1449.4622265599842,
+      "paired_difference_ci95_low": -353.87296716003647,
+      "paired_observation_count": 5,
+      "resampling_unit": "scenario_cluster_then_training_seed",
+      "scenario_cluster_count": 5,
+      "superiority_pass": false
+    }
+  ],
+  "evidence_gate_pass": false,
+  "minimum_cluster_gate_pass": true,
+  "minimum_clusters_per_split": 5,
+  "model_provenance": {
+    "iterative_model": "experiment_trading_analysis\\package\\03_iterative_ddqn\\seed_1\\iteration_3\\model_full.pt",
+    "iterative_model_sha256": "2ed655d352ae6e42fef183a73dd0338a0dec9a4cd1e55149316affcc9b58e5f2",
+    "iterative_online_sha256": "05801084db62be6e91fb5ac5f12cf37f455e2a67ad6d6bd182ce98170791e0c1",
+    "ordinary_models": [
+      {
+        "path": "experiment_trading_analysis\\package\\models\\ordinary_ddqn_seed_0.pt",
+        "sha256": "4b53cf543f3fa2c53a522ea9cd8c7d0df57b2582f6d0dd9159fc46580f6d8163"
+      },
+      {
+        "path": "experiment_trading_analysis\\package\\models\\ordinary_ddqn_seed_1.pt",
+        "sha256": "114705d8c9e66695e91cb413f80ed5e553a3754ad3beafd3cd0e4c07381300fc"
+      },
+      {
+        "path": "experiment_trading_analysis\\package\\models\\ordinary_ddqn_seed_2.pt",
+        "sha256": "e3b4a5b8b36be10fa4f2509095c065c1e36deb349c3d733cb68a18d704d94340"
+      },
+      {
+        "path": "experiment_trading_analysis\\package\\models\\ordinary_ddqn_seed_3.pt",
+        "sha256": "3cae11d4a984821ce53cb230ffc1922e73e6338b2fbc5f4ca8ffe967a10a484a"
+      },
+      {
+        "path": "experiment_trading_analysis\\package\\models\\ordinary_ddqn_seed_4.pt",
+        "sha256": "026fe6ce9881e251b9f398a7197250a3ebfef7212b15beeeebf79ef68b9bcadf"
+      }
+    ]
+  },
+  "pilot_signal_pass": false,
+  "planner_seed": 20260808,
+  "planning_execution_rng_isolated": true,
+  "planning_mode": "shuffled_targets",
+  "planning_replications": 1,
+  "reason_confirmatory_claim_disallowed": "pilot reuses historical test partitions; a locked fresh test is required",
+  "rollout_horizon": 1,
+  "scenario_delta_summary": [
+    {
+      "evaluation_split": "ID",
+      "maximum_delta": 423.7256653999642,
+      "mean_delta_vs_ordinary_seed_mean": -3648.542990680032,
+      "minimum_delta": -9837.150246600027,
+      "negative_scenario_count": 3,
+      "positive_scenario_count": 2,
+      "scenario_cluster_count": 5
+    },
+    {
+      "evaluation_split": "OOD",
+      "maximum_delta": 2731.719210200059,
+      "mean_delta_vs_ordinary_seed_mean": 540.2961742000341,
+      "minimum_delta": -2214.439461999931,
+      "negative_scenario_count": 2,
+      "positive_scenario_count": 3,
+      "scenario_cluster_count": 5
+    },
+    {
+      "evaluation_split": "sparse",
+      "maximum_delta": 1556.061609600036,
+      "mean_delta_vs_ordinary_seed_mean": 559.0869256399826,
+      "minimum_delta": -899.6490396000496,
+      "negative_scenario_count": 2,
+      "positive_scenario_count": 3,
+      "scenario_cluster_count": 5
+    }
+  ],
+  "scenario_pairs": [
+    {
+      "market_profile": "heterogeneous",
+      "scenario_seed": 346
+    },
+    {
+      "market_profile": "heterogeneous",
+      "scenario_seed": 348
+    },
+    {
+      "market_profile": "heterogeneous",
+      "scenario_seed": 350
+    },
+    {
+      "market_profile": "heterogeneous",
+      "scenario_seed": 352
+    },
+    {
+      "market_profile": "heterogeneous",
+      "scenario_seed": 354
+    },
+    {
+      "market_profile": "high_intensity_thin_liquidity",
+      "scenario_seed": 378
+    },
+    {
+      "market_profile": "high_intensity_thin_liquidity",
+      "scenario_seed": 382
+    },
+    {
+      "market_profile": "high_intensity_thin_liquidity",
+      "scenario_seed": 384
+    },
+    {
+      "market_profile": "high_intensity_thin_liquidity",
+      "scenario_seed": 386
+    },
+    {
+      "market_profile": "high_intensity_thin_liquidity",
+      "scenario_seed": 388
+    },
+    {
+      "market_profile": "sparse_baseline",
+      "scenario_seed": 412
+    },
+    {
+      "market_profile": "sparse_baseline",
+      "scenario_seed": 414
+    },
+    {
+      "market_profile": "sparse_baseline",
+      "scenario_seed": 416
+    },
+    {
+      "market_profile": "sparse_baseline",
+      "scenario_seed": 418
+    },
+    {
+      "market_profile": "sparse_baseline",
+      "scenario_seed": 420
+    }
+  ],
+  "schema": "abides_fkmm_nonclairvoyant_selector_pilot_v1",
+  "uses_previously_evaluated_scenario_partitions": true
+}

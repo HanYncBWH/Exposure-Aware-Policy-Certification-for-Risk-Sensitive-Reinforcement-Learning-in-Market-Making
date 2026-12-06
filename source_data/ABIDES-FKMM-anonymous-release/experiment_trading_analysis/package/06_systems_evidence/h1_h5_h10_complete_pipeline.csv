@@ -1,0 +1,4 @@
+rollout_horizon,branch_count,candidate_query_count,checkpoint_construction_ms,full_replay_generation_ms,checkpoint_tail_generation_ms_excluding_build,checkpoint_tail_complete_pipeline_ms,query_only_speedup,complete_pipeline_speedup,amortization_threshold_branch_queries,all_candidate_equivalent,maximum_target_epsilon
+1,360,3240,112007.49309999999,502245.4672,424957.1712,536964.6643,1.1818731421374824,0.9353417470304853,521.7180298036326,True,0.0
+5,360,3240,112007.49309999999,980385.5709,902755.8878,1014763.3809,1.0859918878947243,0.9661223388160597,519.4237037404573,True,0.0
+10,360,3240,112007.49309999999,1606550.4752,1530875.5831,1642883.0762,1.0494324247740365,0.9778848528380744,532.8411629938745,True,0.0
