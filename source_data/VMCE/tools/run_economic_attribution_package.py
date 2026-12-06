@@ -1433,7 +1433,7 @@ def write_readme(
     }
     write_json(OUTPUT / "RESULT_INDEX.json", files)
     (OUTPUT / "README.md").write_text(
-        f"""# ABIDES-FKMM economic attribution evidence package
+        f"""# VMCE economic attribution evidence package
 
 This package extends the immutable trading analysis continuation evidence package with
 a trader-facing mechanism analysis.  It does not retrain or alter any policy.

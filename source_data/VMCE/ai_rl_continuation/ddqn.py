@@ -216,7 +216,7 @@ def train_online_ddqn(
     training_seed: int,
     profile_name: str | None = None,
 ) -> tuple[DDQNAgent, dict[str, Any], list[dict[str, Any]]]:
-    """Train a genuine sequential Double DQN on ABIDES-FKMM episodes."""
+    """Train a genuine sequential Double DQN on VMCE episodes."""
 
     profile = profile_name or config.training_market_profile
     environment_config = make_profile_config(

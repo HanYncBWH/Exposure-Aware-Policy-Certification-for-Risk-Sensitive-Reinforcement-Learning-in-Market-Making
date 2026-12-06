@@ -1,0 +1,19 @@
+{
+  "scenarios": 12,
+  "branch_states": 24,
+  "paired_full_tail_rollouts": 3360,
+  "total_terminal_rollouts_executed": 6720,
+  "valid_state_actions": 210,
+  "all_full_tail_equal": true,
+  "all_root_not_mutated": true,
+  "max_path_ledger_error": 1.1368683772161603e-13,
+  "max_risk_attribution_error": 4.547473508864641e-13,
+  "max_cash_contrast_error": 1.1368683772161603e-12,
+  "max_F_translation_identity_error": 7.275957614183426e-12,
+  "cash_shift_changed_F_action_count": 104,
+  "cash_tests": 360,
+  "covariance_omission_action_changes": 13,
+  "risk_scores": 72,
+  "elapsed_seconds": 538.611243315,
+  "scope": "complete simulator checkpoint; no dealer posterior interpretation"
+}

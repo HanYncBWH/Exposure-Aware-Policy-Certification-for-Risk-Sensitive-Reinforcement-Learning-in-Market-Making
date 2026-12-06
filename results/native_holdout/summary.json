@@ -1,0 +1,8 @@
+{
+  "terminal_rollouts": 1888,
+  "states": 24,
+  "holdout_tapes_per_selected_action": 32,
+  "elapsed_seconds": 139.8121130500001,
+  "max_ledger_error": 9.094947017729282e-13,
+  "scope": "fixed-suffix local update; no multi-stage learned policy deployment"
+}
