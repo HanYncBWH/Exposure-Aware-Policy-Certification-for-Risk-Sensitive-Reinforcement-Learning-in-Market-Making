@@ -11,6 +11,7 @@ Research code for subgame-perfect equilibrium reinforcement learning (SPERL), th
 | `source_data/market_packages/SPERL-mbt/` | MBT-Gym market-making implementation and existing training/evaluation records |
 | `analysis/` | Exposure, rare-loss, native finite-tree and on-demand heuristic-continuation experiment drivers |
 | `results/` | Selected original protocols and numerical evidence |
+| [`supplementary/`](supplementary/) | Supplementary research documents and extended-results materials |
 
 ## Installation
 
